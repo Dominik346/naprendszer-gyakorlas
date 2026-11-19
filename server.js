@@ -1,0 +1,39 @@
+const express = require('express');
+const mysql = require('mysql2/promise');
+const port = 3000
+const app = express()
+
+app.use(express.json())
+
+app.listen(port, () =>{
+    console.log(`http://localhost:${port}`)
+})
+
+const dbpool = mysql.createPool({
+    host: 'localhost',
+    user: 'root',
+    password: '',
+    database: 'naprendszer',
+    port: '3307'
+})
+
+app.get('/bolygok', async(req, res) =>{
+    const [rows] = await dbpool.query(
+        'SELECT * FROM bolygok'
+    )
+    res.json(rows)
+})
+
+app.delete('torles', async(req, res)=>{
+    const [rows] = await dbpool.query(
+        'DELETE FROM bolygok WHERE id = ?'
+    )
+    res.json(rows)
+})
+
+app.post('ujbolygo', async(req, res) =>{
+    const [rows] = await dbpool.query(
+        'INSERT INTO bolygok(neve, tipus_id, tomeg, egyenlitori_sugar, holdak_szama, nap_tavolsag, fold_tavolsag, leiras)'
+    )
+    res.json(rows)
+})
