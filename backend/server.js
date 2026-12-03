@@ -22,7 +22,7 @@ app.get('/bolygok', async(req, res) =>{
         'SELECT * FROM bolygok'
     )
     try {
-        res.status(200).send("")
+        res.status(200).send(rows)
     }
     catch (error){
         res.status(500).json("Hiba történt az adatbázis lekérdezésekor")
@@ -32,11 +32,13 @@ app.get('/bolygok', async(req, res) =>{
 })
 
 app.delete('/torles/:id', async(req, res)=>{
+
     const {id} = req.params
     const [rows] = await dbpool.query(
         
         'DELETE FROM bolygok WHERE bolygo_id = ?', [id]
     )
+    
     try {
         res.status(200).send("Sikeres törlés")
     }
@@ -55,6 +57,7 @@ app.post('/ujbolygo', async(req, res) =>{
     const {nap_tavolsag} = req.params
     const {fold_tavolsag} = req.params
     const {leiras} = req.params
+
     const [rows] = await dbpool.query(
         'INSERT INTO bolygok(neve, tipus_id, tomeg, egyenlitori_sugar, holdak_szama, nap_tavolsag, fold_tavolsag, leiras) VALUES (?, ?, ?, ?, ?, ?, ?, ?);', [nev], [tipus_id], [tomeg], [egyenlitori_sugar], [holdak_szama], [nap_tavolsag], [fold_tavolsag], [leiras] 
     )
